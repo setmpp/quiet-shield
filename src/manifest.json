@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "Quiet Shield",
+  "short_name": "Shield",
+  "version": "1.7.3",
+  "description": "Network-level ad/tracker blocker, cosmetic filtering and anti-anti-adblock.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "scripting",
+    "tabs",
+    "activeTab",
+    "webNavigation"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Quiet Shield"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/cosmetic.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/antidetect.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*",
+        "*://*.youtubekids.com/*"
+      ],
+      "js": ["content/youtube.js"],
+      "run_at": "document_start",
+      "all_frames": false,
+      "world": "MAIN"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "easylist",     "enabled": true, "path": "rules/easylist.json" },
+      { "id": "easylist_ru",  "enabled": true, "path": "rules/easylist_ru.json" },
+      { "id": "easyprivacy",  "enabled": true, "path": "rules/easyprivacy.json" },
+      { "id": "annoyances",   "enabled": true, "path": "rules/annoyances.json" },
+      { "id": "cookies",      "enabled": true, "path": "rules/cookies.json" },
+      { "id": "adguard_base", "enabled": true, "path": "rules/adguard_base.json" },
+      { "id": "ublock_filt",  "enabled": true, "path": "rules/ublock_filt.json" },
+      { "id": "peter_lowe",   "enabled": true, "path": "rules/peter_lowe.json" },
+      { "id": "nocoin",       "enabled": true, "path": "rules/nocoin.json" },
+      { "id": "popups",       "enabled": true, "path": "rules/popups.json" },
+      { "id": "builtin",      "enabled": true, "path": "rules/builtin.json" }
+    ]
+  }
+}

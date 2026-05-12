@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+  <title>Quiet Shield</title>
+</head>
+<body>
+  <header>
+    <h1>Quiet Shield</h1>
+    <span id="domain" class="muted"></span>
+  </header>
+
+  <section class="counters">
+    <div class="counter">
+      <span id="tab-count" class="num">0</span>
+      <span class="label">на этой странице</span>
+    </div>
+    <div class="counter">
+      <span id="total-count" class="num">0</span>
+      <span class="label">за сессию</span>
+    </div>
+  </section>
+
+  <section class="controls">
+    <label class="switch">
+      <input type="checkbox" id="enabled">
+      <span>Блокировать запросы на этом сайте</span>
+    </label>
+    <label class="switch">
+      <input type="checkbox" id="cosmetic-host">
+      <span>Скрывать рекламные элементы здесь</span>
+    </label>
+    <label class="switch">
+      <input type="checkbox" id="cosmetic-generic">
+      <span>Общие фильтры (может ломать вёрстку)</span>
+    </label>
+  </section>
+
+  <section class="actions">
+    <button id="reload" class="btn">Перезагрузить страницу</button>
+  </section>
+
+  <footer>
+    <a href="#" id="open-options">Настройки и whitelist →</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Quiet Shield — настройки</title>
+  <style>
+    body { font: 14px -apple-system, "Segoe UI", system-ui, sans-serif;
+      max-width: 720px; margin: 32px auto; padding: 0 20px;
+      background: #1c1f24; color: #e6e8eb; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 15px; margin-top: 28px; color: #9aa3ad; font-weight: 600; }
+    textarea { width: 100%; height: 220px; background: #242830; color: #e6e8eb;
+      border: 1px solid #353a42; border-radius: 6px; padding: 10px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+    button { background: #4ade80; color: #0d1117; border: 0; padding: 8px 16px;
+      border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #6cf69e; }
+    .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+    label { user-select: none; }
+    .hint { color: #8b929b; font-size: 12px; margin-top: 4px; }
+    code { background: #242830; padding: 1px 5px; border-radius: 3px; }
+    .status { color: #4ade80; margin-left: 12px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Quiet Shield</h1>
+
+  <h2>Whitelist (по одному домену в строке)</h2>
+  <textarea id="whitelist" placeholder="example.com&#10;news.ycombinator.com"></textarea>
+  <p class="hint">На этих доменах все блокировки отключены — и сетевые, и косметические.
+    Поддомены наследуют. Пишите без <code>www.</code> и без протокола.</p>
+
+  <h2>Опции</h2>
+  <div class="row">
+    <input type="checkbox" id="cosmeticGeneric">
+    <label for="cosmeticGeneric">Скрывать общие баннеры (generic cosmetic, может ломать редкие сайты)</label>
+  </div>
+  <div class="row">
+    <input type="checkbox" id="youtubeKiller" checked>
+    <label for="youtubeKiller">YouTube ad-killer (пропуск пре-роллов, вырезание рекламы в плеере)</label>
+  </div>
+
+  <div class="row" style="margin-top:20px">
+    <button id="save">Сохранить</button>
+    <span id="status" class="status"></span>
+  </div>
+
+  <h2>Источники фильтров</h2>
+  <ul class="hint">
+    <li>EasyList — основная сеть</li>
+    <li>EasyList Russian + RuAdList</li>
+    <li>EasyPrivacy — трекеры</li>
+    <li>Fanboy Annoyances — cookie-баннеры, соцкнопки</li>
+    <li>Встроенный список popunder/редирект-сетей</li>
+  </ul>
+  <p class="hint">Обновить базу: в проекте выполнить <code>node build.js --force</code> и перезагрузить расширение.</p>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "quiet-shield",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build pipeline for Quiet Shield Chrome extension (downloads filter lists and converts them to MV3 declarativeNetRequest rules).",
+  "scripts": {
+    "build": "node build.js",
+    "rebuild": "node build.js --force",
+    "clean": "node -e \"require('fs').rmSync('src/rules',{recursive:true,force:true});require('fs').mkdirSync('src/rules')\""
+  },
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}
